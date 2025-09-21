@@ -3,7 +3,6 @@ package com.example.memestreamapp_icetask2
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
-import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.google.android.gms.auth.api.signin.GoogleSignIn
 import com.google.android.gms.auth.api.signin.GoogleSignInOptions
@@ -17,12 +16,7 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
-        BiometricUtil.showBiometricPrompt(
-            this,
-            onSuccess = { Toast.makeText(this, "Biometric success!", Toast.LENGTH_SHORT).show() },
-            onFailure = { msg -> Toast.makeText(this, msg, Toast.LENGTH_SHORT).show() }
-        )
-
+        //sign-out logic
         findViewById<Button>(R.id.btnSignOut).setOnClickListener {
             signOut()
         }

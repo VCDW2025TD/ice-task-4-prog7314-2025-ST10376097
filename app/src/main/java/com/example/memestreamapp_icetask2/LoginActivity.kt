@@ -50,11 +50,22 @@ class LoginActivity : AppCompatActivity() {
         val credential = GoogleAuthProvider.getCredential(idToken, null)
         auth.signInWithCredential(credential).addOnCompleteListener {
             if (it.isSuccessful) {
-                startActivity(Intent(this, MainActivity::class.java))
-                finish()
+                //show biometric right after login
+                BiometricUtil.showBiometricPrompt(
+                    this,
+                    onSuccess = {
+                        startActivity(Intent(this, MemeActivity::class.java))
+                        finish()
+                    },
+                    onFailure = { msg ->
+                        Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
+                        auth.signOut() //force sign out if biometrics fails
+                    }
+                )
             } else {
                 Toast.makeText(this, "Firebase auth failed", Toast.LENGTH_SHORT).show()
             }
         }
     }
+
 }
