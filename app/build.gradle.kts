@@ -98,6 +98,10 @@ dependencies {
     //Firebase BoM - keeps versions in sync
     implementation(platform("com.google.firebase:firebase-bom:32.7.0"))
     implementation("com.google.firebase:firebase-auth-ktx")
+    implementation("com.google.firebase:firebase-messaging-ktx")
+
+    //Firestore
+    implementation("com.google.firebase:firebase-firestore-ktx")
 
     //Google Sign-In
     implementation("com.google.android.gms:play-services-auth:20.7.0")
